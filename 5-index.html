@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نظّام — مهامك وفلوسك وتذكيراتك</title>
+<meta name="description" content="نظّام: مهام بتتكرر زي ما تحب، مصاريف ومدخرات، وتذكيرات يومية.">
+<meta name="theme-color" content="#0f1512">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نظّام">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <p class="eyebrow" id="heroEyebrow">النهاردة</p>
+        <h1 id="heroTitle">نظّام</h1>
+      </div>
+      <button class="bell" id="bellBtn" type="button" aria-label="التنبيهات">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a5 5 0 0 0-5 5v3.2L5.6 15a1 1 0 0 0 .9 1.5h11a1 1 0 0 0 .9-1.5L17 12.2V9a5 5 0 0 0-5-5Z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>
+      </button>
+    </div>
+    <p class="hero-stat" id="heroStat"></p>
+    <div class="bar" id="heroBar"><span></span></div>
+  </header>
+
+  <main id="view" class="view"></main>
+
+  <nav class="tabbar" id="tabbar" aria-label="الأقسام">
+    <button type="button" data-view="today" class="is-on">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8.5 14.5h3"/></svg>
+      <span>النهاردة</span>
+    </button>
+    <button type="button" data-view="tasks">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5 6 9.5l3-3.5"/><path d="M4 16.5 6 18.5l3-3.5"/><path d="M12.5 7.5H20M12.5 16.5H20"/></svg>
+      <span>المهام</span>
+    </button>
+    <button type="button" data-view="money">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12.5" rx="3.5"/><path d="M3 10.5h18"/><path d="M7 15h3.5"/></svg>
+      <span>الفلوس</span>
+    </button>
+    <button type="button" data-view="rem">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 1.8"/></svg>
+      <span>التذكيرات</span>
+    </button>
+  </nav>
+
+  <button class="fab" id="fab" type="button" aria-label="إضافة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- TASK SHEET -->
+<form class="sheet" id="taskSheet" hidden autocomplete="off">
+  <div class="sheet-head">
+    <h2 id="taskSheetTitle">مهمة جديدة</h2>
+    <button type="button" class="x" data-close aria-label="قفل">✕</button>
+  </div>
+  <label class="field">
+    <span>إيه المهمة؟</span>
+    <input id="tTitle" type="text" maxlength="120" placeholder="مثلاً: مراجعة شغل سانتا" required>
+  </label>
+  <div class="field">
+    <span>الميعاد</span>
+    <div class="chips" id="tDateChips">
+      <button type="button" class="chip" data-days="0">النهاردة</button>
+      <button type="button" class="chip" data-days="1">بكرة</button>
+      <button type="button" class="chip" data-days="7">الأسبوع الجاي</button>
+      <button type="button" class="chip" data-days="none">من غير ميعاد</button>
+    </div>
+    <div class="duo">
+      <input id="tDate" type="date" aria-label="التاريخ">
+      <input id="tTime" type="time" aria-label="الساعة">
+    </div>
+  </div>
+  <div class="field">
+    <span>التكرار</span>
+    <div class="chips" id="tRepeatChips">
+      <button type="button" class="chip is-on" data-rep="none">مرة واحدة</button>
+      <button type="button" class="chip" data-rep="daily">كل يوم</button>
+      <button type="button" class="chip" data-rep="weekly">كل أسبوع</button>
+      <button type="button" class="chip" data-rep="monthly">كل شهر</button>
+      <button type="button" class="chip" data-rep="yearly">كل سنة</button>
+    </div>
+  </div>
+  <label class="field">
+    <span>ملاحظة (اختياري)</span>
+    <input id="tNote" type="text" maxlength="200" placeholder="تفاصيل صغيرة">
+  </label>
+  <div class="sheet-actions">
+    <button type="submit" class="btn primary">حفظ</button>
+    <button type="button" class="btn ghost" id="tDelete" hidden>امسحها</button>
+  </div>
+</form>
+
+<!-- MONEY SHEET -->
+<form class="sheet" id="moneySheet" hidden autocomplete="off">
+  <div class="sheet-head">
+    <h2>حركة فلوس</h2>
+    <button type="button" class="x" data-close aria-label="قفل">✕</button>
+  </div>
+  <div class="seg" id="mKind">
+    <button type="button" data-kind="out" class="is-on">صرفت</button>
+    <button type="button" data-kind="in">دخل</button>
+    <button type="button" data-kind="save">حوشت</button>
+  </div>
+  <label class="field">
+    <span>المبلغ (جنيه)</span>
+    <input id="mAmount" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" required>
+  </label>
+  <div class="field">
+    <span>على إيه؟</span>
+    <div class="chips" id="mCats"></div>
+  </div>
+  <label class="field">
+    <span>تفاصيل (اختياري)</span>
+    <input id="mNote" type="text" maxlength="120" placeholder="مثلاً: عشاء مع الشباب">
+  </label>
+  <label class="field">
+    <span>التاريخ</span>
+    <input id="mDate" type="date">
+  </label>
+  <div class="sheet-actions">
+    <button type="submit" class="btn primary">حفظ</button>
+    <button type="button" class="btn ghost" id="mDelete" hidden>امسحها</button>
+  </div>
+</form>
+
+<!-- REMINDER SHEET -->
+<form class="sheet" id="remSheet" hidden autocomplete="off">
+  <div class="sheet-head">
+    <h2>تذكير جديد</h2>
+    <button type="button" class="x" data-close aria-label="قفل">✕</button>
+  </div>
+  <label class="field">
+    <span>أفكّرك بإيه؟</span>
+    <input id="rTitle" type="text" maxlength="120" placeholder="مثلاً: أشرب مياه / أراجع حسابات اليوم" required>
+  </label>
+  <div class="field">
+    <span>نوع الوقت</span>
+    <div class="seg" id="rMode">
+      <button type="button" data-mode="fixed" class="is-on">وقت ثابت</button>
+      <button type="button" data-mode="var">وقت متغيّر</button>
+    </div>
+    <p class="hint" id="rModeHint">الثابت بيرن كل يوم في نفس الساعة. المتغيّر إنت اللي تحدده كل يوم.</p>
+  </div>
+  <label class="field" id="rTimeField">
+    <span>الساعة</span>
+    <input id="rTime" type="time">
+  </label>
+  <div class="field">
+    <span>أيام</span>
+    <div class="chips" id="rDays">
+      <button type="button" class="chip is-on" data-day="all">كل يوم</button>
+      <button type="button" class="chip" data-day="0">حد</button>
+      <button type="button" class="chip" data-day="1">اتن</button>
+      <button type="button" class="chip" data-day="2">تلات</button>
+      <button type="button" class="chip" data-day="3">أربع</button>
+      <button type="button" class="chip" data-day="4">خميس</button>
+      <button type="button" class="chip" data-day="5">جمعة</button>
+      <button type="button" class="chip" data-day="6">سبت</button>
+    </div>
+  </div>
+  <div class="sheet-actions">
+    <button type="submit" class="btn primary">حفظ</button>
+    <button type="button" class="btn ghost" id="rDelete" hidden>امسحه</button>
+  </div>
+</form>
+
+<!-- TODAY TIME SHEET (variable reminder) -->
+<form class="sheet sheet-sm" id="timeSheet" hidden>
+  <div class="sheet-head">
+    <h2 id="timeSheetTitle">وقت النهاردة</h2>
+    <button type="button" class="x" data-close aria-label="قفل">✕</button>
+  </div>
+  <label class="field">
+    <span>أفكّرك الساعة كام؟</span>
+    <input id="tsTime" type="time" required>
+  </label>
+  <div class="sheet-actions">
+    <button type="submit" class="btn primary">تمام</button>
+  </div>
+</form>
+
+<!-- INFO SHEET -->
+<div class="sheet sheet-sm" id="infoSheet" hidden>
+  <div class="sheet-head">
+    <h2>التنبيهات على الآيفون</h2>
+    <button type="button" class="x" data-close aria-label="قفل">✕</button>
+  </div>
+  <div class="info" id="infoBody"></div>
+  <div class="sheet-actions">
+    <button type="button" class="btn primary" id="infoOk">تمام</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
