@@ -1,7 +1,7 @@
-const CACHE = 'nazzam-v1';
+const CACHE = 'nazzam-v2';
 const ASSETS = [
   './',
-  './index.html',
+  './app.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => { });
         }
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match('./app.html'));
     })
   );
 });
@@ -51,7 +51,7 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
       for (const c of list) { if ('focus' in c) return c.focus(); }
-      if (self.clients.openWindow) return self.clients.openWindow('./');
+      if (self.clients.openWindow) return self.clients.openWindow('./app.html');
     })
   );
 });
