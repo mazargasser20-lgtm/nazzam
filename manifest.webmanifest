@@ -4,7 +4,7 @@
   "description": "مهام بتتكرر زي ما تحب، مصاريف ومدخرات، وتذكيرات يومية.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "id": "./",
   "display": "standalone",
