@@ -1,7 +1,7 @@
-const CACHE = 'nazzam-v1';
+const CACHE = 'nazzam-v3';
 const ASSETS = [
   
-  './index.html',
+  './app.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => { });
         }
         return res;
-      }).catch(() => caches.match('./index.html'));
+      }).catch(() => caches.match('./app.html'));
     })
   );
 });
@@ -51,14 +51,14 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
       for (const c of list) { if ('focus' in c) return c.focus(); }
-      if (self.clients.openWindow) return self.clients.openWindow('./');
+      if (self.clients.openWindow) return self.clients.openWindow('./app.html');
     })
   );
 });
 
-/* مكان جاهز للـ push بعدين: السيرفر يبعت، والـ service worker يعرض */
+/* ÙÙØ§Ù Ø¬Ø§ÙØ² ÙÙÙ push Ø¨Ø¹Ø¯ÙÙ: Ø§ÙØ³ÙØ±ÙØ± ÙØ¨Ø¹ØªØ ÙØ§ÙÙ service worker ÙØ¹Ø±Ø¶ */
 self.addEventListener('push', e => {
-  let data = { title: 'نظّام', body: 'تذكير' };
+  let data = { title: 'ÙØ¸ÙØ§Ù', body: 'ØªØ°ÙÙØ±' };
   try { if (e.data) data = Object.assign(data, e.data.json()); } catch (err) { }
   e.waitUntil(
     self.registration.showNotification(data.title, {
